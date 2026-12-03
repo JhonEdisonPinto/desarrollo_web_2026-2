@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Formulario:TextInput V_01 -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jhogert Bita, Jhon Pinto">
+    <meta name="description" content="Registro de afiliados del gimnasio Power Fit.">
+    <title>GIMNASIO POWER FIT: Registro de afiliados</title>
+</head>
+<body>
+    <h2>GIMNASIO POWER FIT: Registro de afiliados</h2>
+
+    <form id="formulario_n01" name="formularioN01" action="#">
+
+        <fieldset>
+            <legend>Datos del afiliado</legend>
+
+            <p><label for="nombre_afiliado">1. Nombre completo:</label></p>
+            <input type="text" id="nombre_afiliado" name="nombreAfiliado"
+                title="Escriba nombres y apellidos, mínimo 5 caracteres"
+                placeholder="Ej: Juan Aristizábal" size="40"
+                minlength="5" maxlength="50" required autocomplete="name">
+
+            <p><label for="cedula_afiliado">2. Cédula:</label></p>
+            <input type="number" id="cedula_afiliado" name="cedulaAfiliado"
+                title="Solo números, sin puntos ni espacios"
+                placeholder="Ej: 71987654" min="1000000" max="9999999999" required>
+
+            <p><label for="telefono_afiliado">3. Teléfono celular (10 dígitos):</label></p>
+            <input type="text" id="telefono_afiliado" name="telefonoAfiliado"
+                title="Celular colombiano de 10 dígitos continuos"
+                placeholder="Ej: 3187935010" size="15"
+                minlength="10" maxlength="10" pattern="\d{10}" required autocomplete="tel">
+
+            <p><label for="correo_afiliado">4. Correo electrónico:</label></p>
+            <input type="email" id="correo_afiliado" name="correoAfiliado"
+                title="Escriba un correo válido"
+                placeholder="Ej: usuario@correo.com" size="40"
+                maxlength="60" required autocomplete="email">
+
+            <p><label for="clave_afiliado">5. Contraseña:</label></p>
+            <input type="password" id="clave_afiliado" name="claveAfiliado"
+                title="Mínimo 8 caracteres con una mayúscula, una minúscula y un número"
+                placeholder="Mínimo 8 caracteres" size="25"
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" required autocomplete="new-password">
+
+            <p><label for="fecha_nacimiento">6. Fecha de nacimiento:</label></p>
+            <input type="date" id="fecha_nacimiento" name="fechaNacimiento"
+                min="1940-01-01" max="2010-12-31" required>
+
+            <p>7. Sexo:</p>
+            <input type="radio" id="sexo_f" name="sexoAfiliado" value="F" required>
+            <label for="sexo_f">Femenino</label>
+            <input type="radio" id="sexo_m" name="sexoAfiliado" value="M">
+            <label for="sexo_m">Masculino</label>
+            <input type="radio" id="sexo_o" name="sexoAfiliado" value="O">
+            <label for="sexo_o">Otro</label>
+
+            <p><label for="peso_afiliado">8. Peso actual (kg):</label></p>
+            <input type="number" id="peso_afiliado" name="pesoAfiliado"
+                title="Peso entre 30 y 250 kg"
+                placeholder="Ej: 68.5" min="30" max="250" step="0.1" required>
+
+            <p><label for="nivel_experiencia">9. Nivel de experiencia en gimnasio (0 = ninguno, 10 = avanzado):</label></p>
+            <input type="range" id="nivel_experiencia" name="nivelExperiencia"
+                min="0" max="10" step="1" value="0">
+        </fieldset>
+
+        <fieldset>
+            <legend>Plan y horarios</legend>
+
+            <p><label for="plan_afiliado">10. Plan de afiliación:</label></p>
+            <select id="plan_afiliado" name="planAfiliado" required>
+                <option value="">-- Seleccione un plan --</option>
+                <optgroup label="Planes individuales">
+                    <option value="mensual">Mensual</option>
+                    <option value="trimestral">Trimestral</option>
+                    <option value="anual">Anual</option>
+                </optgroup>
+                <optgroup label="Planes especiales">
+                    <option value="pareja">Pareja</option>
+                    <option value="estudiante">Estudiante</option>
+                </optgroup>
+            </select>
+
+            <p>11. Disciplinas de interés (puede marcar varias):</p>
+            <input type="checkbox" id="disc_pesas" name="disciplinas" value="pesas">
+            <label for="disc_pesas">Pesas</label>
+            <input type="checkbox" id="disc_cardio" name="disciplinas" value="cardio">
+            <label for="disc_cardio">Cardio</label>
+            <input type="checkbox" id="disc_spinning" name="disciplinas" value="spinning">
+            <label for="disc_spinning">Spinning</label>
+            <input type="checkbox" id="disc_yoga" name="disciplinas" value="yoga">
+            <label for="disc_yoga">Yoga</label>
+
+            <p><label for="dias_asistencia">12. Días de asistencia (Ctrl + clic para elegir varios):</label></p>
+            <select id="dias_asistencia" name="diasAsistencia" multiple size="6" required>
+                <option value="lunes">Lunes</option>
+                <option value="martes">Martes</option>
+                <option value="miercoles">Miércoles</option>
+                <option value="jueves">Jueves</option>
+                <option value="viernes">Viernes</option>
+                <option value="sabado">Sábado</option>
+            </select>
+
+            <p><label for="barrio_afiliado">13. Barrio de residencia (elija uno o escriba el suyo):</label></p>
+            <input type="text" id="barrio_afiliado" name="barrioAfiliado"
+                placeholder="Ej: Laureles" size="30" maxlength="40"
+                list="lista_barrios" autocomplete="off" required>
+            <datalist id="lista_barrios">
+                <option value="El Poblado"></option>
+                <option value="Laureles"></option>
+                <option value="Belén"></option>
+                <option value="Envigado"></option>
+                <option value="Sabaneta"></option>
+                <option value="Itagüí"></option>
+            </datalist>
+        </fieldset>
+
+        <fieldset>
+            <legend>Información adicional</legend>
+
+            <p><label for="obs_medicas">14. Observaciones médicas (lesiones, alergias, condiciones):</label></p>
+            <textarea id="obs_medicas" name="observacionesMedicas"
+                rows="4" cols="50" maxlength="300"
+                placeholder="Escriba aquí si tiene alguna condición médica"></textarea>
+
+            <p><label for="color_carnet">15. Color preferido para su carné:</label></p>
+            <input type="color" id="color_carnet" name="colorCarnet" value="#ff0000">
+
+            <p><label for="certificado_medico">16. Certificado médico (archivo):</label></p>
+            <input type="file" id="certificado_medico" name="certificadoMedico" accept=".pdf,.jpg,.png">
+
+            <p>17. Términos y condiciones:</p>
+            <input type="checkbox" id="acepta_terminos" name="aceptaTerminos" value="si" required>
+            <label for="acepta_terminos">Acepto el reglamento del gimnasio</label>
+        </fieldset>
+
+        <p>Oprima el siguiente botón para enviar el formulario</p>
+        <button type="submit">Enviar formulario</button>
+        <button type="reset">Limpiar formulario</button>
+    </form>
+</body>
+</html>

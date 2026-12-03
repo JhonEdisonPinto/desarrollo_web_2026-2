@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Formulario:TextInput V_02 -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jhogert Bita, Jhon Pinto">
+    <meta name="description" content="Registro de afiliados del gimnasio Power Fit, con estilos CSS.">
+    <title>GIMNASIO POWER FIT: Registro de afiliados</title>
+
+    <!-- Fuente de Google Fonts (si no hay internet se usa sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================
+           1. VARIABLES (paleta, tipografia, radios y espacios)
+           ========================================================== */
+        :root {
+            --color-fondo: hsl(220, 20%, 95%);
+            --color-tarjeta: #ffffff;
+            --color-oscuro: #1f2933;
+            --color-oscuro-2: #3e4c59;
+            --color-principal: #ff6b1a;
+            --color-principal-fuerte: #e8540a;
+            --color-texto: #1f2933;
+            --color-borde: #9aa5b1;
+            --color-valido: #1e7e46;
+            --color-valido-fondo: #e6f6ec;
+            --color-invalido: #c0262d;
+            --color-invalido-fondo: #fdeaea;
+            --fuente-principal: "Montserrat", sans-serif;
+            --radio: 0.6rem;
+            --espacio: 1rem;
+        }
+
+        /* ==========================================================
+           2. RESET Y ESTILOS BASE
+           ========================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--color-texto);
+            background-color: var(--color-fondo);
+            padding: 0 5vw 3rem 5vw;
+        }
+
+        /* ==========================================================
+           3. ENCABEZADO DE LA PAGINA
+           ========================================================== */
+        .encabezado {
+            position: relative;
+            overflow: hidden;
+            max-width: 62rem;
+            margin: 1.5rem auto;
+            padding: 2rem 1.5rem;
+            border-radius: var(--radio);
+            background: linear-gradient(135deg, var(--color-oscuro), var(--color-oscuro-2));
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .encabezado::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 0.4rem;
+            background: linear-gradient(90deg, var(--color-principal), #ffb347);
+            z-index: 1;
+        }
+
+        .encabezado h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.3;
+        }
+
+        /* ==========================================================
+           4. FORMULARIO Y TARJETAS (fieldset / legend)
+           ========================================================== */
+        #formulario_n01 {
+            max-width: 62rem;
+            margin: 0 auto;
+            animation: aparecer 0.8s ease;
+        }
+
+        fieldset {
+            position: relative;
+            min-width: 0;
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-radius: var(--radio);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        fieldset:hover {
+            border-color: var(--color-principal);
+        }
+
+        legend {
+            padding: 0.4rem 1rem;
+            background-color: var(--color-oscuro);
+            color: #ffffff;
+            border-radius: var(--radio);
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        legend::before {
+            content: "\25A0  ";
+            color: var(--color-principal);
+        }
+
+        /* ==========================================================
+           5. DISTRIBUCION CON CSS GRID (2 columnas en escritorio)
+           ========================================================== */
+        .grilla {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 1.2rem 1.5rem;
+            padding-top: 0.5rem;
+        }
+
+        .grilla_datos {
+            grid-template-areas:
+                "nombre cedula"
+                "telefono correo"
+                "clave fecha"
+                "sexo peso"
+                "experiencia experiencia";
+        }
+
+        .grilla_plan {
+            grid-template-areas:
+                "plan dias"
+                "disciplinas dias"
+                "barrio dias";
+        }
+
+        .grilla_extra {
+            grid-template-areas:
+                "obs obs"
+                "color archivo"
+                "terminos terminos";
+        }
+
+        .area_nombre      { grid-area: nombre; }
+        .area_cedula      { grid-area: cedula; }
+        .area_telefono    { grid-area: telefono; }
+        .area_correo      { grid-area: correo; }
+        .area_clave       { grid-area: clave; }
+        .area_fecha       { grid-area: fecha; }
+        .area_sexo        { grid-area: sexo; }
+        .area_peso        { grid-area: peso; }
+        .area_experiencia { grid-area: experiencia; }
+        .area_plan        { grid-area: plan; }
+        .area_disciplinas { grid-area: disciplinas; }
+        .area_dias        { grid-area: dias; }
+        .area_barrio      { grid-area: barrio; }
+        .area_obs         { grid-area: obs; }
+        .area_color       { grid-area: color; }
+        .area_archivo     { grid-area: archivo; }
+        .area_terminos    { grid-area: terminos; }
+
+        /* ==========================================================
+           6. CAMPOS: ETIQUETAS Y CONTROLES (flexbox en columna)
+           ========================================================== */
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .campo p {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        label {
+            cursor: pointer;
+        }
+
+        /* Cajas de texto, numeros, fechas, listas y area de texto */
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select,
+        textarea {
+            font-family: var(--fuente-principal);
+            font-size: 1rem;
+            color: var(--color-texto);
+            background-color: #f9fafb;
+            border: 2px solid var(--color-borde);
+            border-radius: var(--radio);
+            padding: 0.6rem 0.8rem;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        input[type="text"]:hover,
+        input[type="number"]:hover,
+        input[type="email"]:hover,
+        input[type="password"]:hover,
+        input[type="date"]:hover,
+        select:hover,
+        textarea:hover {
+            border-color: var(--color-principal);
+        }
+
+        /* Foco visible: borde naranja fuerte, fondo blanco (ademas del aro del navegador) */
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--color-principal-fuerte);
+            background-color: #ffffff;
+        }
+
+        /* Lista de seleccion multiple y area de texto con scroll */
+        select[multiple] {
+            overflow: auto;
+            padding: 0.4rem;
+        }
+
+        select[multiple] option {
+            padding: 0.3rem 0.5rem;
+        }
+
+        textarea {
+            overflow: auto;
+            resize: vertical;
+        }
+
+        input[type="range"] {
+            cursor: pointer;
+        }
+
+        input[type="color"] {
+            width: 6rem;
+            height: 2.6rem;
+            padding: 0.2rem;
+            border: 2px solid var(--color-borde);
+            border-radius: var(--radio);
+            background-color: #f9fafb;
+            cursor: pointer;
+        }
+
+        input[type="file"] {
+            font-family: var(--fuente-principal);
+            font-size: 0.9rem;
+            padding: 0.4rem;
+            border: 2px dashed var(--color-borde);
+            border-radius: var(--radio);
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        /* Grupos de radios y casillas: flexbox en fila */
+        .opciones {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 0.4rem;
+        }
+
+        .opciones label {
+            margin-right: 1rem;
+        }
+
+        /* Texto largo de los terminos: ocupa el espacio restante junto a la casilla */
+        .area_terminos .opciones label {
+            flex: 1 1 10rem;
+        }
+
+        /* ==========================================================
+           7. ESTADOS VALIDO / NO VALIDO
+           Se usan :user-invalid y :user-valid: solo se activan cuando
+           el usuario ya interactuo con el campo (o intento enviar),
+           asi el formulario vacio no aparece en rojo al cargar.
+           Se limitan a los campos con el atributo required.
+           El estado NO depende solo del color: borde punteado y
+           mensaje de texto con simbolo (clase .marca).
+           ========================================================== */
+        .marca {
+            min-height: 1.3rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .opciones .marca {
+            flex: 0 0 100%;
+        }
+
+        /* --- No valido --- */
+        .campo input[required]:user-invalid,
+        .campo select[required]:user-invalid {
+            border-color: var(--color-invalido);
+            border-style: dashed;
+            background-color: var(--color-invalido-fondo);
+        }
+
+        input[required]:user-invalid + .marca::after,
+        input[required]:user-invalid ~ .marca::after,
+        select[required]:user-invalid + .marca::after {
+            content: "\2716  Dato no v\00E1lido";
+            color: var(--color-invalido);
+        }
+
+        input[type="radio"]:user-invalid + label,
+        input[type="checkbox"][required]:user-invalid + label {
+            color: var(--color-invalido);
+            font-weight: 600;
+        }
+
+        /* --- Valido --- */
+        .campo input[required]:user-valid,
+        .campo select[required]:user-valid {
+            border-color: var(--color-valido);
+            background-color: var(--color-valido-fondo);
+        }
+
+        input[required]:user-valid + .marca::after,
+        input[required]:user-valid ~ .marca::after,
+        select[required]:user-valid + .marca::after {
+            content: "\2714  Dato v\00E1lido";
+            color: var(--color-valido);
+        }
+
+        input[type="radio"]:user-valid + label,
+        input[type="checkbox"][required]:user-valid + label {
+            color: var(--color-valido);
+            font-weight: 600;
+        }
+
+        /* Fechas fuera del rango permitido (1940 a 2010) */
+        .campo input[type="date"]:out-of-range {
+            border-color: var(--color-invalido);
+            border-style: dashed;
+            background-color: var(--color-invalido-fondo);
+        }
+
+        /* ==========================================================
+           8. BOTONES (zona de envio)
+           ========================================================== */
+        .zona_envio {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--color-oscuro), var(--color-oscuro-2));
+            border-radius: var(--radio);
+            color: #ffffff;
+        }
+
+        .zona_envio p {
+            margin-bottom: var(--espacio);
+            font-weight: 600;
+        }
+
+        .barra_botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--espacio);
+        }
+
+        button {
+            font-family: var(--fuente-principal);
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.8rem 1.6rem;
+            border: 2px solid transparent;
+            border-radius: var(--radio);
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--color-principal), #ffb347);
+            color: var(--color-oscuro);
+        }
+
+        button[type="reset"] {
+            background-color: transparent;
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button[type="reset"]:hover {
+            background-color: var(--color-oscuro-2);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        button:focus {
+            border-color: #ffffff;
+            border-style: dashed;
+        }
+
+        /* ==========================================================
+           9. ANIMACION DE ENTRADA
+           ========================================================== */
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================================
+           10. DISENO RESPONSIVE (1 columna en pantallas pequenas)
+           ========================================================== */
+        @media (max-width: 768px) {
+            .encabezado h2 {
+                font-size: 1.2rem;
+                letter-spacing: 1px;
+            }
+
+            fieldset {
+                padding: 1rem;
+            }
+
+            .grilla {
+                grid-template-columns: minmax(0, 100%);
+            }
+
+            .grilla_datos {
+                grid-template-areas:
+                    "nombre"
+                    "cedula"
+                    "telefono"
+                    "correo"
+                    "clave"
+                    "fecha"
+                    "sexo"
+                    "peso"
+                    "experiencia";
+            }
+
+            .grilla_plan {
+                grid-template-areas:
+                    "plan"
+                    "disciplinas"
+                    "dias"
+                    "barrio";
+            }
+
+            .grilla_extra {
+                grid-template-areas:
+                    "obs"
+                    "color"
+                    "archivo"
+                    "terminos";
+            }
+
+            .barra_botones {
+                flex-direction: column;
+            }
+
+            .opciones {
+                gap: 0.5rem 0.3rem;
+            }
+
+            .opciones label {
+                margin-right: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="encabezado">
+        <h2>GIMNASIO POWER FIT: Registro de afiliados</h2>
+    </header>
+
+    <form id="formulario_n01" name="formularioN01" action="#">
+
+        <fieldset>
+            <legend>Datos del afiliado</legend>
+
+            <div class="grilla grilla_datos">
+                <div class="campo area_nombre">
+                    <p><label for="nombre_afiliado">1. Nombre completo:</label></p>
+                    <input type="text" id="nombre_afiliado" name="nombreAfiliado"
+                        title="Escriba nombres y apellidos, mínimo 5 caracteres"
+                        placeholder="Ej: Juan Aristizábal" size="40"
+                        minlength="5" maxlength="50" required autocomplete="name">
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_cedula">
+                    <p><label for="cedula_afiliado">2. Cédula:</label></p>
+                    <input type="number" id="cedula_afiliado" name="cedulaAfiliado"
+                        title="Solo números, sin puntos ni espacios"
+                        placeholder="Ej: 71987654" min="1000000" max="9999999999" required>
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_telefono">
+                    <p><label for="telefono_afiliado">3. Teléfono celular (10 dígitos):</label></p>
+                    <input type="text" id="telefono_afiliado" name="telefonoAfiliado"
+                        title="Celular colombiano de 10 dígitos continuos"
+                        placeholder="Ej: 3187935010" size="15"
+                        minlength="10" maxlength="10" pattern="\d{10}" required autocomplete="tel">
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_correo">
+                    <p><label for="correo_afiliado">4. Correo electrónico:</label></p>
+                    <input type="email" id="correo_afiliado" name="correoAfiliado"
+                        title="Escriba un correo válido"
+                        placeholder="Ej: usuario@correo.com" size="40"
+                        maxlength="60" required autocomplete="email">
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_clave">
+                    <p><label for="clave_afiliado">5. Contraseña:</label></p>
+                    <input type="password" id="clave_afiliado" name="claveAfiliado"
+                        title="Mínimo 8 caracteres con una mayúscula, una minúscula y un número"
+                        placeholder="Mínimo 8 caracteres" size="25"
+                        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" required autocomplete="new-password">
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_fecha">
+                    <p><label for="fecha_nacimiento">6. Fecha de nacimiento:</label></p>
+                    <input type="date" id="fecha_nacimiento" name="fechaNacimiento"
+                        min="1940-01-01" max="2010-12-31" required>
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_sexo">
+                    <p>7. Sexo:</p>
+                    <div class="opciones">
+                        <input type="radio" id="sexo_f" name="sexoAfiliado" value="F" required>
+                        <label for="sexo_f">Femenino</label>
+                        <input type="radio" id="sexo_m" name="sexoAfiliado" value="M">
+                        <label for="sexo_m">Masculino</label>
+                        <input type="radio" id="sexo_o" name="sexoAfiliado" value="O">
+                        <label for="sexo_o">Otro</label>
+                        <span class="marca"></span>
+                    </div>
+                </div>
+
+                <div class="campo area_peso">
+                    <p><label for="peso_afiliado">8. Peso actual (kg):</label></p>
+                    <input type="number" id="peso_afiliado" name="pesoAfiliado"
+                        title="Peso entre 30 y 250 kg"
+                        placeholder="Ej: 68.5" min="30" max="250" step="0.1" required>
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_experiencia">
+                    <p><label for="nivel_experiencia">9. Nivel de experiencia en gimnasio (0 = ninguno, 10 = avanzado):</label></p>
+                    <input type="range" id="nivel_experiencia" name="nivelExperiencia"
+                        min="0" max="10" step="1" value="0">
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Plan y horarios</legend>
+
+            <div class="grilla grilla_plan">
+                <div class="campo area_plan">
+                    <p><label for="plan_afiliado">10. Plan de afiliación:</label></p>
+                    <select id="plan_afiliado" name="planAfiliado" required>
+                        <option value="">-- Seleccione un plan --</option>
+                        <optgroup label="Planes individuales">
+                            <option value="mensual">Mensual</option>
+                            <option value="trimestral">Trimestral</option>
+                            <option value="anual">Anual</option>
+                        </optgroup>
+                        <optgroup label="Planes especiales">
+                            <option value="pareja">Pareja</option>
+                            <option value="estudiante">Estudiante</option>
+                        </optgroup>
+                    </select>
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_disciplinas">
+                    <p>11. Disciplinas de interés (puede marcar varias):</p>
+                    <div class="opciones">
+                        <input type="checkbox" id="disc_pesas" name="disciplinas" value="pesas">
+                        <label for="disc_pesas">Pesas</label>
+                        <input type="checkbox" id="disc_cardio" name="disciplinas" value="cardio">
+                        <label for="disc_cardio">Cardio</label>
+                        <input type="checkbox" id="disc_spinning" name="disciplinas" value="spinning">
+                        <label for="disc_spinning">Spinning</label>
+                        <input type="checkbox" id="disc_yoga" name="disciplinas" value="yoga">
+                        <label for="disc_yoga">Yoga</label>
+                    </div>
+                </div>
+
+                <div class="campo area_dias">
+                    <p><label for="dias_asistencia">12. Días de asistencia (Ctrl + clic para elegir varios):</label></p>
+                    <select id="dias_asistencia" name="diasAsistencia" multiple size="6" required>
+                        <option value="lunes">Lunes</option>
+                        <option value="martes">Martes</option>
+                        <option value="miercoles">Miércoles</option>
+                        <option value="jueves">Jueves</option>
+                        <option value="viernes">Viernes</option>
+                        <option value="sabado">Sábado</option>
+                    </select>
+                    <span class="marca"></span>
+                </div>
+
+                <div class="campo area_barrio">
+                    <p><label for="barrio_afiliado">13. Barrio de residencia (elija uno o escriba el suyo):</label></p>
+                    <input type="text" id="barrio_afiliado" name="barrioAfiliado"
+                        placeholder="Ej: Laureles" size="30" maxlength="40"
+                        list="lista_barrios" autocomplete="off" required>
+                    <span class="marca"></span>
+                    <datalist id="lista_barrios">
+                        <option value="El Poblado"></option>
+                        <option value="Laureles"></option>
+                        <option value="Belén"></option>
+                        <option value="Envigado"></option>
+                        <option value="Sabaneta"></option>
+                        <option value="Itagüí"></option>
+                    </datalist>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Información adicional</legend>
+
+            <div class="grilla grilla_extra">
+                <div class="campo area_obs">
+                    <p><label for="obs_medicas">14. Observaciones médicas (lesiones, alergias, condiciones):</label></p>
+                    <textarea id="obs_medicas" name="observacionesMedicas"
+                        rows="4" cols="50" maxlength="300"
+                        placeholder="Escriba aquí si tiene alguna condición médica"></textarea>
+                </div>
+
+                <div class="campo area_color">
+                    <p><label for="color_carnet">15. Color preferido para su carné:</label></p>
+                    <input type="color" id="color_carnet" name="colorCarnet" value="#ff0000">
+                </div>
+
+                <div class="campo area_archivo">
+                    <p><label for="certificado_medico">16. Certificado médico (archivo):</label></p>
+                    <input type="file" id="certificado_medico" name="certificadoMedico" accept=".pdf,.jpg,.png">
+                </div>
+
+                <div class="campo area_terminos">
+                    <p>17. Términos y condiciones:</p>
+                    <div class="opciones">
+                        <input type="checkbox" id="acepta_terminos" name="aceptaTerminos" value="si" required>
+                        <label for="acepta_terminos">Acepto el reglamento del gimnasio</label>
+                        <span class="marca"></span>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="zona_envio">
+            <p>Oprima el siguiente botón para enviar el formulario</p>
+            <div class="barra_botones">
+                <button type="submit">Enviar formulario</button>
+                <button type="reset">Limpiar formulario</button>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
