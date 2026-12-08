@@ -1,0 +1,24 @@
+{
+  "entrada": "entrega/DESARROLLO_WEB_proyecto_final_Final.docx",
+  "salida": "entrega/PA3-4_movies-app.docx",
+  "archivos": [
+    {"ruta": "index.html", "lenguaje": "html"},
+    {"ruta": "js/main.js", "lenguaje": "javascript"},
+    {"ruta": "js/services/api.js", "lenguaje": "javascript"},
+    {"ruta": "js/components/card.js", "lenguaje": "javascript"},
+    {"ruta": "js/components/pagination.js", "lenguaje": "javascript"},
+    {"ruta": "js/components/modal.js", "lenguaje": "javascript"},
+    {"ruta": "js/components/navbar.js", "lenguaje": "javascript"},
+    {"ruta": "js/views/home.js", "lenguaje": "javascript"},
+    {"ruta": "css/styles.css", "lenguaje": "css"}
+  ],
+  "capturas": [
+    {"ruta": "capturas/01-home-escritorio.png", "leyenda": "Página 1 a 1280 px: tarjetas con póster, título, año y puntuación, cargadas desde la API con fetch; la paginación está al final."},
+    {"ruta": "capturas/02-paginacion-pagina-3.png", "leyenda": "Página 3 de 5: botón activo en rojo, contador «Mostrando 13–18 de 30» y controles Anterior/Siguiente habilitados."},
+    {"ruta": "capturas/03-modal-detalle.png", "leyenda": "Ventana de detalle (dialog nativo) al hacer clic en una tarjeta: póster, año, género, puntuación y descripción."},
+    {"ruta": "capturas/04-movil.png", "leyenda": "Vista móvil (390 px): diseño responsive en 2 columnas y paginación que se ajusta al ancho."},
+    {"ruta": "capturas/05-estado-error.png", "leyenda": "Estado de error con la red bloqueada: mensaje amable y botón «Reintentar»."}
+  ],
+  "readme": "README.md",
+  "repo_url": "https://github.com/JhonEdisonPinto/desarrollo_web_2026-2/tree/main/proyecto_eval04"
+}
